@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8"/>
+ <title>Change Text and Background</title>
+</head>
+<body>
+
+<p id="myText2">Hello</p>
+<button id="myButton">Change Text</button> 
+
+<button onclick="changeBackground()">Change Background</button>
+
+<script>
+ // Change existing text
+ const button1 = document.getElementById("myButton");
+ button1.addEventListener("click", function() {
+     document.getElementById("myText2").innerHTML = "Hello, World!";
+ });
+
+ // Change background color
+ function changeBackground(){
+     document.querySelector('body').style.backgroundColor = "lightblue";
+ }
+
+ // Create a new paragraph and button
+ const para = document.createElement("p");
+ para.innerHTML = "Hello World";
+ para.id = "changeText";
+ document.body.appendChild(para);
+
+ const button2 = document.createElement("button");
+ button2.textContent = "Change Paragraph Text";
+ document.body.appendChild(button2);
+
+ // Change text of the new paragraph
+ function changeText(){
+     document.getElementById("changeText").innerHTML = "Hello, World 2";
+ }
+
+ // Add click event to new button
+ button2.addEventListener("click", function(){
+     changeText();
+ });
+</script>
+
+</body>
+</html>
